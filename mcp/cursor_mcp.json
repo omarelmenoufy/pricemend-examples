@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "pricemend": {
+      "url": "https://pricemend.com/mcp",
+      "headers": {
+        "Authorization": "Bearer pm_live_YOUR_KEY_OPTIONAL_FOR_EXAMPLES"
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+# Pricemend — Return Policies API, MCP Server & Agentic Commerce Examples
+
+Lightweight Python, TypeScript, MCP, and UCP (`dev.ucp.shopping.policy.return`) examples for [Pricemend](https://pricemend.com/) — the return policies API, comprehensive retailer dataset, and remote MCP server for AI agents, agentic commerce, fintech dispute deflection, and post-purchase apps.
+
+- **API Documentation:** https://pricemend.com/docs
+- **AI Agent Return Policies Guide:** https://pricemend.com/ai-agent-return-policies
+- **Agentic Commerce & UCP Guide:** https://pricemend.com/agentic-commerce
+- **Remote MCP Server:** `https://pricemend.com/mcp`
+- **OpenAPI 3.1 Spec:** https://pricemend.com/openapi.json
+- **LLM Summary (`llms.txt`):** https://pricemend.com/llms.txt · [`llms-full.txt`](https://pricemend.com/llms-full.txt)
+- **Covered Retailers:** https://pricemend.com/retailers
+
+> No API key is needed to try the 50 open example stores (`GET /v1/examples`, `GET /v1/deadline`, `GET /v1/eligibility`, `GET /v1/retailers/{id}?format=ucp`). Create a free 14-day trial key (200 calls, email only) at https://pricemend.com/dashboard.
+
+## Quickstart
+
+### 1. Remote MCP Server (Claude, Cursor, ChatGPT, OpenAI Agents SDK)
+
+```json
+{
+  "mcpServers": {
+    "pricemend": {
+      "url": "https://pricemend.com/mcp"
+    }
+  }
+}
+```
+
+Exposes 9 read-only tools: `find_store`, `store_policy`, `return_deadline`, `eligibility`, `price_adjustment_rules`, `statutory_rights`, `check_price`, `price_history`, and `coverage`.
+
+### 2. Python (`python/pricemend_client.py`)
+
+```bash
+python3 python/pricemend_client.py
+```
+
+### 3. OpenAI / Anthropic Function-Calling Agent (`python/openai_agent_example.py`)
+
+Includes ready-to-paste JSON tool schemas for `search_retailers`, `check_return_eligibility`, `get_price_adjustment_rules`, and `get_statutory_rights`.
+
+### 4. TypeScript / Node (`typescript/pricemend.ts`)
+
+Zero-dependency `fetch` client for `GET /v1/search`, `GET /v1/deadline`, `GET /v1/eligibility`, `GET /v1/price-adjustment`, and `GET /v1/retailers/{id}?format=ucp`.
+
+### 5. UCP (`dev.ucp.shopping.policy.return`) (`ucp/fetch_ucp_policy.py`)
+
+Fetches any covered retailer formatted as the Universal Commerce Protocol return extension alongside Pricemend's `confidence`, `read_on`, and `anchor` provenance.
