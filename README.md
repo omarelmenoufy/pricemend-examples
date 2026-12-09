@@ -21,7 +21,7 @@ Lightweight Python, TypeScript, MCP, and UCP (`dev.ucp.shopping.policy.return`) 
 ## SDK Packages (`packages/python` & `packages/js`)
 
 - **Python SDK (`packages/python`):** zero-dependency `Pricemend` client covering `/v1/search`, `/v1/deadline`, `/v1/eligibility`, `/v1/retailers`, `/v1/retailers/{id}?format=ucp`, `/v1/price-adjustment`, `/v1/countries`, `/v1/changelog`, and `/v1/dataset`.
-  - Install from source right now: `pip install "git+https://github.com/omarelmenoufy/pricemend-examples.git#subdirectory=packages/python"` (and `pip install pricemend` once published to PyPI via `.github/workflows/publish-sdks.yml`).
+  - Install from source right now: `pip install "git+https://github.com/omarelmenoufy/pricemend-examples.git#subdirectory=packages/python"` (or `pip install pricemend` from `packages/python` once published to PyPI).
 - **JavaScript / TypeScript SDK (`packages/js`):** zero-dependency ESM + `.d.ts` `Pricemend` client for Node 18+, edge runtimes, and browsers (`npm install pricemend` once published to npm).
 
 ## Quickstart
