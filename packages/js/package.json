@@ -1,0 +1,46 @@
+{
+  "name": "pricemend",
+  "version": "0.1.0",
+  "description": "Official JavaScript/TypeScript SDK for the Pricemend Return Policies API, Agentic Commerce (UCP), and Statutory Consumer Rights.",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./src/index.mjs",
+      "types": "./src/index.d.ts"
+    }
+  },
+  "files": [
+    "src/",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node test.mjs"
+  },
+  "keywords": [
+    "return-policy",
+    "return-policies-api",
+    "agentic-commerce",
+    "ucp",
+    "mcp",
+    "ecommerce-api",
+    "retail-api",
+    "shopping-api",
+    "price-adjustment",
+    "ai-agents"
+  ],
+  "homepage": "https://pricemend.com/docs",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/omarelmenoufy/pricemend-examples.git",
+    "directory": "packages/js"
+  },
+  "bugs": {
+    "url": "https://github.com/omarelmenoufy/pricemend-examples/issues"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}

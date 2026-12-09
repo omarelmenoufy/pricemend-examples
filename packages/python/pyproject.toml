@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pricemend"
+version = "0.1.0"
+description = "Official Python SDK for the Pricemend Return Policies API, Agentic Commerce (UCP), and Statutory Consumer Rights."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+keywords = [
+  "return-policy",
+  "return-policies-api",
+  "agentic-commerce",
+  "ucp",
+  "mcp",
+  "ecommerce-api",
+  "retail-api",
+  "price-adjustment",
+  "consumer-rights",
+  "ai-agents",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+[project.urls]
+Homepage = "https://pricemend.com/"
+Documentation = "https://pricemend.com/docs"
+Repository = "https://github.com/omarelmenoufy/pricemend-examples"
+"MCP Server" = "https://pricemend.com/mcp"
+"OpenAPI Spec" = "https://pricemend.com/openapi.json"
+
+[tool.setuptools.packages.find]
+where = ["src"]

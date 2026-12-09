@@ -18,6 +18,12 @@ Lightweight Python, TypeScript, MCP, and UCP (`dev.ucp.shopping.policy.return`) 
 
 > No API key is needed to try the 50 open example stores (`GET /v1/examples`, `GET /v1/deadline`, `GET /v1/eligibility`, `GET /v1/retailers/{id}?format=ucp`). Create a free 14-day trial key (200 calls, email only) at https://pricemend.com/dashboard.
 
+## SDK Packages (`packages/python` & `packages/js`)
+
+- **Python SDK (`packages/python`):** zero-dependency `Pricemend` client covering `/v1/search`, `/v1/deadline`, `/v1/eligibility`, `/v1/retailers`, `/v1/retailers/{id}?format=ucp`, `/v1/price-adjustment`, `/v1/countries`, `/v1/changelog`, and `/v1/dataset`.
+  - Install from source right now: `pip install "git+https://github.com/omarelmenoufy/pricemend-examples.git#subdirectory=packages/python"` (and `pip install pricemend` once published to PyPI via `.github/workflows/publish-sdks.yml`).
+- **JavaScript / TypeScript SDK (`packages/js`):** zero-dependency ESM + `.d.ts` `Pricemend` client for Node 18+, edge runtimes, and browsers (`npm install pricemend` once published to npm).
+
 ## Quickstart
 
 ### 1. Remote MCP Server (Claude, Cursor, ChatGPT, OpenAI Agents SDK)
