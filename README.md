@@ -3,8 +3,14 @@
 Lightweight Python, TypeScript, MCP, and UCP (`dev.ucp.shopping.policy.return`) examples for [Pricemend](https://pricemend.com/) — the return policies API, comprehensive retailer dataset, and remote MCP server for AI agents, agentic commerce, fintech dispute deflection, and post-purchase apps.
 
 - **API Documentation:** https://pricemend.com/docs
+- **Return Policies API:** https://pricemend.com/return-policy-api
 - **AI Agent Return Policies Guide:** https://pricemend.com/ai-agent-return-policies
 - **Agentic Commerce & UCP Guide:** https://pricemend.com/agentic-commerce
+- **Shopping API Guide:** https://pricemend.com/shopping-api
+- **E-Commerce & Marketplace APIs:** https://pricemend.com/ecommerce-api
+- **Which Retailers Have APIs?:** https://pricemend.com/retailer-apis
+- **Retail API Guide:** https://pricemend.com/retail-api
+- **Developer Use Cases:** https://pricemend.com/use-cases
 - **Remote MCP Server:** `https://pricemend.com/mcp`
 - **OpenAPI 3.1 Spec:** https://pricemend.com/openapi.json
 - **LLM Summary (`llms.txt`):** https://pricemend.com/llms.txt · [`llms-full.txt`](https://pricemend.com/llms-full.txt)
