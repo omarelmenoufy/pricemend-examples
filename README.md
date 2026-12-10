@@ -57,3 +57,7 @@ Zero-dependency `fetch` client for `GET /v1/search`, `GET /v1/deadline`, `GET /v
 ### 5. UCP (`dev.ucp.shopping.policy.return`) (`ucp/fetch_ucp_policy.py`)
 
 Fetches any covered retailer formatted as the Universal Commerce Protocol return extension alongside Pricemend's `confidence`, `read_on`, and `anchor` provenance.
+
+### 6. Postman Collection (`postman/Pricemend_Policy_API.postman_collection.json`)
+
+Import [Pricemend_Policy_API.postman_collection.json](./postman/Pricemend_Policy_API.postman_collection.json) directly into Postman (covers all `/v1` endpoints including `/v1/eligibility`, `/v1/deadline`, `/v1/purchases/evaluate`, `/v1/price-check`, `/v1/policy-benchmark`, `/v1/policy-generator`, `/v1/price-adjustment`, `/v1/countries`, `/v1/retailers/{id}?format=ucp`, and `/v1/webhooks`).

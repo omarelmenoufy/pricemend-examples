@@ -1,0 +1,790 @@
+{
+  "info": {
+    "name": "Pricemend Policy API",
+    "_postman_id": "8f4c2f94-7f02-4a2b-9f1d-pricemend0001",
+    "description": "Retailer return windows, return eligibility, price-adjustment rules, and statutory consumer rights,\nas a REST API, licensed dataset, UCP provider (`?format=ucp`), and remote MCP server.\n\nGive it a retailer and a purchase date and it returns the last day the shopper can act, how many\ndays are left, fees, receipt rules, and whether the retailer refunds a price drop (`remedy: adjust`)\nor only accepts a return (`remedy: return`).\n\nPolicy data for 81 retailers across 20 countries: the United States, Canada, the United Kingdom, Spain, the United Arab Emirates, Saudi Arabia, Egypt, India, Australia, Germany, France, Italy, the Netherlands, Sweden, Poland, Ireland, Switzerland, New Zealand, Singapore and Japan. Every record carries a `confidence`\nvalue saying how the number was obtained (`confirmed`, `declared`, `archived`,\n`no_window_published`, `statutory`, `sourced`, `unsourced`, `unchecked`), the sentence it came\nfrom where there is one, and the date that sentence was read. A field the retailer did not state\ncomes back empty rather than filled in from what a window usually is.\n\nAuth: `Authorization: Bearer pm_live_...`. Without a key, 25 calls a day from an\naddress are answered, with full records for 50 example stores (`GET /v1/examples`) and\nnames only for the rest. A free 14-day trial key (200 calls, any 50 stores) is\nself-serve at https://pricemend.com/dashboard. Paid plans read every store, one record per call;\nthe caching and retention terms are at https://pricemend.com/terms#api.\n\nDeveloper docs: https://pricemend.com/docs \u00b7 Agentic commerce & UCP: https://pricemend.com/agentic-commerce \u00b7\nAI agent guide: https://pricemend.com/ai-agent-return-policies \u00b7 MCP server: https://pricemend.com/mcp.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "pricemend_api_key",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "GET /v1",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{pricemend_api_key}}",
+            "type": "text",
+            "disabled": true
+          }
+        ],
+        "url": {
+          "raw": "https://pricemend.com/v1",
+          "protocol": "https",
+          "host": [
+            "pricemend",
+            "com"
+          ],
+          "path": [
+            "v1"
+          ]
+        },
+        "description": "What this API is and how to use it. Open, so anyone evaluating it can look first."
+      }
+    },
+    {
+      "name": "GET /v1/changelog",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{pricemend_api_key}}",
+            "type": "text",
+            "disabled": true
+          }
+        ],
+        "url": {
+          "raw": "https://pricemend.com/v1/changelog",
+          "protocol": "https",
+          "host": [
+            "pricemend",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "changelog"
+          ],
+          "query": [
+            {
+              "key": "limit",
+              "value": "50",
+              "disabled": true,
+              "description": ""
+            }
+          ]
+        },
+        "description": "Public feed of recent retailer policy changes (same events delivered to webhooks)."
+      }
+    },
+    {
+      "name": "GET /v1/countries",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{pricemend_api_key}}",
+            "type": "text",
+            "disabled": true
+          }
+        ],
+        "url": {
+          "raw": "https://pricemend.com/v1/countries",
+          "protocol": "https",
+          "host": [
+            "pricemend",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "countries"
+          ]
+        },
+        "description": "The statutory consumer right in every country the corpus covers, cited to the law.\n\nOutside the United States this is often stronger than anything the shop offers, and it is\nthe part most products get wrong."
+      }
+    },
+    {
+      "name": "GET /v1/coverage",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{pricemend_api_key}}",
+            "type": "text",
+            "disabled": true
+          }
+        ],
+        "url": {
+          "raw": "https://pricemend.com/v1/coverage",
+          "protocol": "https",
+          "host": [
+            "pricemend",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "coverage"
+          ]
+        },
+        "description": "Open, like /v1: someone deciding whether to make a key wants to see what it would cover."
+      }
+    },
+    {
+      "name": "GET /v1/dataset",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{pricemend_api_key}}",
+            "type": "text",
+            "disabled": true
+          }
+        ],
+        "url": {
+          "raw": "https://pricemend.com/v1/dataset",
+          "protocol": "https",
+          "host": [
+            "pricemend",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "dataset"
+          ],
+          "query": [
+            {
+              "key": "country",
+              "value": "",
+              "disabled": true,
+              "description": ""
+            }
+          ]
+        },
+        "description": "The corpus in bulk for a licensee, a representative sample for everyone else.\n\nThe sample rather than a 403 because the people who hit this endpoint without a licence are\nmostly evaluating, and an evaluator who can see the schema and the provenance is closer to\nbuying than one who got a refusal. The counts in the sample describe the whole corpus, so the\nresponse says plainly what is being withheld and how to get it."
+      }
+    },
+    {
+      "name": "GET /v1/deadline",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{pricemend_api_key}}",
+            "type": "text",
+            "disabled": true
+          }
+        ],
+        "url": {
+          "raw": "https://pricemend.com/v1/deadline",
+          "protocol": "https",
+          "host": [
+            "pricemend",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "deadline"
+          ],
+          "query": [
+            {
+              "key": "store",
+              "value": "",
+              "disabled": false,
+              "description": ""
+            },
+            {
+              "key": "purchased",
+              "value": "",
+              "disabled": false,
+              "description": ""
+            },
+            {
+              "key": "channel",
+              "value": "online",
+              "disabled": true,
+              "description": ""
+            },
+            {
+              "key": "member",
+              "value": "",
+              "disabled": true,
+              "description": ""
+            }
+          ]
+        },
+        "description": "The one call that matters: the last day this shopper can act on this purchase.\n\nGive it a retailer id and a purchase date. It returns the deadline as a date, how many\ndays are left, whether the window has already expired, and whether the remedy is `adjust`\n(the shop refunds the difference on its own price drop) or `return` (it does not, so the\nmove is to return the item and buy it again at the lower price). `member=true` applies the\nlonger window some shops give account holders; `channel=in_store` applies the in-store\npolicy where it differs from the online one."
+      }
+    },
+    {
+      "name": "GET /v1/eligibility",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{pricemend_api_key}}",
+            "type": "text",
+            "disabled": true
+          }
+        ],
+        "url": {
+          "raw": "https://pricemend.com/v1/eligibility",
+          "protocol": "https",
+          "host": [
+            "pricemend",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "eligibility"
+          ],
+          "query": [
+            {
+              "key": "store",
+              "value": "",
+              "disabled": false,
+              "description": ""
+            },
+            {
+              "key": "purchase_date",
+              "value": "",
+              "disabled": true,
+              "description": ""
+            },
+            {
+              "key": "purchased",
+              "value": "",
+              "disabled": true,
+              "description": ""
+            },
+            {
+              "key": "item_category",
+              "value": "",
+              "disabled": true,
+              "description": ""
+            },
+            {
+              "key": "category",
+              "value": "",
+              "disabled": true,
+              "description": ""
+            },
+            {
+              "key": "condition",
+              "value": "",
+              "disabled": true,
+              "description": ""
+            },
+            {
+              "key": "member_tier",
+              "value": "",
+              "disabled": true,
+              "description": ""
+            },
+            {
+              "key": "channel",
+              "value": "online",
+              "disabled": true,
+              "description": ""
+            }
+          ]
+        },
+        "description": "Check return and price-adjustment eligibility for a purchase by store, date, category,\nitem condition, member tier and channel."
+      }
+    },
+    {
+      "name": "GET /v1/examples",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{pricemend_api_key}}",
+            "type": "text",
+            "disabled": true
+          }
+        ],
+        "url": {
+          "raw": "https://pricemend.com/v1/examples",
+          "protocol": "https",
+          "host": [
+            "pricemend",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "examples"
+          ]
+        },
+        "description": "The stores anyone can read in full, with no key. Each is a complete record: the same shape,\nprovenance and quote every other store returns on a paid plan."
+      }
+    },
+    {
+      "name": "GET /v1/policy-benchmark",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{pricemend_api_key}}",
+            "type": "text",
+            "disabled": true
+          }
+        ],
+        "url": {
+          "raw": "https://pricemend.com/v1/policy-benchmark",
+          "protocol": "https",
+          "host": [
+            "pricemend",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "policy-benchmark"
+          ],
+          "query": [
+            {
+              "key": "country",
+              "value": "US",
+              "disabled": true,
+              "description": ""
+            },
+            {
+              "key": "industry",
+              "value": "",
+              "disabled": true,
+              "description": ""
+            }
+          ]
+        },
+        "description": "Return industry and country return-policy benchmarks from complete hand-read records."
+      }
+    },
+    {
+      "name": "POST /v1/policy-generator",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{pricemend_api_key}}",
+            "type": "text",
+            "disabled": true
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://pricemend.com/v1/policy-generator",
+          "protocol": "https",
+          "host": [
+            "pricemend",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "policy-generator"
+          ]
+        },
+        "description": "Generate a plain-English merchant return policy benchmarked against real stores and clamped to statutory floors.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "GET /v1/price-adjustment",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{pricemend_api_key}}",
+            "type": "text",
+            "disabled": true
+          }
+        ],
+        "url": {
+          "raw": "https://pricemend.com/v1/price-adjustment",
+          "protocol": "https",
+          "host": [
+            "pricemend",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "price-adjustment"
+          ],
+          "query": [
+            {
+              "key": "country",
+              "value": "",
+              "disabled": true,
+              "description": ""
+            },
+            {
+              "key": "store",
+              "value": "",
+              "disabled": true,
+              "description": ""
+            }
+          ]
+        },
+        "description": "The shops that refund the difference when a price drops after you buy, including window,\nmatching rules, competitor match yes or no, and exclusions per store."
+      }
+    },
+    {
+      "name": "POST /v1/price-check",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{pricemend_api_key}}",
+            "type": "text",
+            "disabled": true
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://pricemend.com/v1/price-check",
+          "protocol": "https",
+          "host": [
+            "pricemend",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "price-check"
+          ]
+        },
+        "description": "Did the price drop after purchase, and is the shopper owed the difference?\n\nSend retailer_id, price_paid and purchase_date, and either current_price or product_url. The\nanswer gives a verdict (adjustment_available, adjustment_window_closed, return_and_rebuy,\nno_drop, price_unknown, no_route), the amount, the deadline to act, and the shop's own sentence\nwith its source.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /v1/purchases/evaluate",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{pricemend_api_key}}",
+            "type": "text",
+            "disabled": true
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://pricemend.com/v1/purchases/evaluate",
+          "protocol": "https",
+          "host": [
+            "pricemend",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "purchases",
+            "evaluate"
+          ]
+        },
+        "description": "Evaluate one purchase: last day to return it, how that was worked out, what the\nshop's own page says about its condition, and any price-adjustment rule on record.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "GET /v1/retailers",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{pricemend_api_key}}",
+            "type": "text",
+            "disabled": true
+          }
+        ],
+        "url": {
+          "raw": "https://pricemend.com/v1/retailers",
+          "protocol": "https",
+          "host": [
+            "pricemend",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "retailers"
+          ],
+          "query": [
+            {
+              "key": "country",
+              "value": "",
+              "disabled": true,
+              "description": ""
+            },
+            {
+              "key": "remedy",
+              "value": "",
+              "disabled": true,
+              "description": ""
+            },
+            {
+              "key": "confidence",
+              "value": "",
+              "disabled": true,
+              "description": ""
+            },
+            {
+              "key": "price_checkable",
+              "value": "",
+              "disabled": true,
+              "description": ""
+            }
+          ]
+        },
+        "description": "Every retailer record, filterable by country, remedy, confidence and whether its live\nprice can be read.\n\nUse `remedy=adjust` for the shops that refund a price drop, and `confidence=confirmed` to\ntake only records quoted from the retailer's own page."
+      }
+    },
+    {
+      "name": "GET /v1/retailers/{retailer_id}",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{pricemend_api_key}}",
+            "type": "text",
+            "disabled": true
+          }
+        ],
+        "url": {
+          "raw": "https://pricemend.com/v1/retailers/best_buy",
+          "protocol": "https",
+          "host": [
+            "pricemend",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "retailers",
+            "best_buy"
+          ],
+          "query": [
+            {
+              "key": "category",
+              "value": "",
+              "disabled": true,
+              "description": ""
+            },
+            {
+              "key": "categories",
+              "value": "",
+              "disabled": true,
+              "description": ""
+            },
+            {
+              "key": "format",
+              "value": "",
+              "disabled": true,
+              "description": ""
+            }
+          ]
+        },
+        "description": "One retailer's record.\n\n`format=ucp` returns the same reading shaped as UCP's dev.ucp.shopping.policy.return extension,\nwith our provenance beside it rather than inside it. See app/ucp.py for which fields are\ndeliberately left out and why. Opt-in rather than the default because the extension is still on\nthe spec's draft branch and has not been in a tagged release.\n\nThe other query parameters are optional and the response without them is exactly what it has\nalways been. A few shops publish no single window, only a table by product category, and for those the\nplain response carries `categories_available` and a null `window_days`, because inventing a\nnumber there would be the one piece of data in this corpus that is actively wrong. Pass\n`category=` to get that row's window and its quote, or `categories=true` for the whole table."
+      }
+    },
+    {
+      "name": "GET /v1/search",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{pricemend_api_key}}",
+            "type": "text",
+            "disabled": true
+          }
+        ],
+        "url": {
+          "raw": "https://pricemend.com/v1/search",
+          "protocol": "https",
+          "host": [
+            "pricemend",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "",
+              "disabled": false,
+              "description": ""
+            },
+            {
+              "key": "country",
+              "value": "",
+              "disabled": true,
+              "description": ""
+            }
+          ]
+        },
+        "description": "Find a retailer by name when you have what a user typed rather than an id.\n\nMatches partial and misspelled names, so \"best buy\", \"bestbuy\" and \"Best Buy Co\" all\nresolve. Returns the ids to pass to the other endpoints."
+      }
+    },
+    {
+      "name": "GET /v1/usage",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{pricemend_api_key}}",
+            "type": "text",
+            "disabled": true
+          }
+        ],
+        "url": {
+          "raw": "https://pricemend.com/v1/usage",
+          "protocol": "https",
+          "host": [
+            "pricemend",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "usage"
+          ]
+        },
+        "description": "V1 Usage"
+      }
+    },
+    {
+      "name": "POST /v1/webhooks",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{pricemend_api_key}}",
+            "type": "text",
+            "disabled": true
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://pricemend.com/v1/webhooks",
+          "protocol": "https",
+          "host": [
+            "pricemend",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "webhooks"
+          ]
+        },
+        "description": "Subscribe to signed HMAC-SHA256 webhooks with field-level diffs when a retailer changes.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "GET /v1/webhooks",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{pricemend_api_key}}",
+            "type": "text",
+            "disabled": true
+          }
+        ],
+        "url": {
+          "raw": "https://pricemend.com/v1/webhooks",
+          "protocol": "https",
+          "host": [
+            "pricemend",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "webhooks"
+          ]
+        },
+        "description": "List your active policy-change webhook subscriptions (Business plan)."
+      }
+    },
+    {
+      "name": "DELETE /v1/webhooks/{webhook_id}",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{pricemend_api_key}}",
+            "type": "text",
+            "disabled": true
+          }
+        ],
+        "url": {
+          "raw": "https://pricemend.com/v1/webhooks/best_buy",
+          "protocol": "https",
+          "host": [
+            "pricemend",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "webhooks",
+            "best_buy"
+          ]
+        },
+        "description": "Deactivate a policy-change webhook subscription."
+      }
+    }
+  ]
+}
