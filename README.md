@@ -1,6 +1,6 @@
-# Pricemend — Return Policies API, MCP Server & Agentic Commerce Examples
+# Pricemend: Return Policies API, MCP Server & Agentic Commerce Examples
 
-Lightweight Python, TypeScript, MCP, and UCP (`dev.ucp.shopping.policy.return`) examples for [Pricemend](https://pricemend.com/) — the return policies API, comprehensive retailer dataset, and remote MCP server for AI agents, agentic commerce, fintech dispute deflection, and post-purchase apps.
+Lightweight Python, TypeScript, MCP, and UCP (`dev.ucp.shopping.policy.return`) examples for [Pricemend](https://pricemend.com/), the return policies API, comprehensive retailer dataset, and remote MCP server for AI agents, agentic commerce, fintech dispute deflection, and post-purchase apps.
 
 - **API Documentation:** https://pricemend.com/docs
 - **Return Policies API:** https://pricemend.com/return-policy-api
@@ -17,6 +17,19 @@ Lightweight Python, TypeScript, MCP, and UCP (`dev.ucp.shopping.policy.return`) 
 - **Covered Retailers:** https://pricemend.com/retailers
 
 > No API key is needed to try the 50 open example stores (`GET /v1/examples`, `GET /v1/deadline`, `GET /v1/eligibility`, `GET /v1/retailers/{id}?format=ucp`). Create a free 14-day trial key (200 calls, email only) at https://pricemend.com/dashboard.
+
+## Try it now (no key, no signup)
+
+```bash
+curl "https://pricemend.com/v1/deadline?store=target&purchased=2026-12-01"
+curl "https://pricemend.com/v1/retailers/best_buy"
+```
+
+Both return real JSON on the first call: the last day to return or claim a price adjustment, the retailer's own wording, the source URL and the date it was read.
+
+## Publisher
+
+Built and maintained by [Omar ElMenoufy](https://www.linkedin.com/in/omar-elmenoufy-09335614a/), previously Product Operations for iPhone and AirTag at Apple and a Solutions Engineer at Okta. The MCP server is listed in the official MCP registry as `io.github.omarelmenoufy/pricemend`. Questions and missing retailers: api@pricemend.com.
 
 ## SDK Packages (`packages/python` & `packages/js`)
 
