@@ -1,22 +1,24 @@
-# Pricemend: Return Policies API, MCP Server & Agentic Commerce Examples
+# Pricemend: Post-Purchase & Return Policy Infrastructure (API, 24-Tool MCP Server & UCP/ACP)
 
-Lightweight Python, TypeScript, MCP, and UCP (`dev.ucp.shopping.policy.return`) examples for [Pricemend](https://pricemend.com/), the return policies API, comprehensive retailer dataset, and remote MCP server for AI agents, agentic commerce, fintech dispute deflection, and post-purchase apps.
+Lightweight Python, TypeScript, MCP, and UCP (`dev.ucp.shopping.policy.return`) examples for [Pricemend](https://pricemend.com/), post-purchase & return-policy infrastructure covering 747 retailers across 20 countries for banks/BNPL dispute ops, AI shopping agents, cashback & receipt apps, warranty insurtechs, and cross-border commerce.
 
 - **API Documentation:** https://pricemend.com/docs
-- **Return Policies API:** https://pricemend.com/return-policy-api
+- **Card Disputes & CE 3.0 Bundles API:** https://pricemend.com/card-dispute-return-policy-api
+- **Price Adjustment Claims & Receipt HTML API:** https://pricemend.com/price-adjustment-claims-api
+- **Agentic Commerce, Checkout Guardrails & UCP/ACP:** https://pricemend.com/agentic-commerce
 - **AI Agent Return Policies Guide:** https://pricemend.com/ai-agent-return-policies
-- **Agentic Commerce & UCP Guide:** https://pricemend.com/agentic-commerce
+- **Return Policies API:** https://pricemend.com/return-policy-api
 - **Shopping API Guide:** https://pricemend.com/shopping-api
 - **E-Commerce & Marketplace APIs:** https://pricemend.com/ecommerce-api
 - **Which Retailers Have APIs?:** https://pricemend.com/retailer-apis
 - **Retail API Guide:** https://pricemend.com/retail-api
 - **Developer Use Cases:** https://pricemend.com/use-cases
-- **Remote MCP Server:** `https://pricemend.com/mcp`
+- **Remote MCP Server:** `https://pricemend.com/mcp` (24 read-only tools)
 - **OpenAPI 3.1 Spec:** https://pricemend.com/openapi.json
 - **LLM Summary (`llms.txt`):** https://pricemend.com/llms.txt · [`llms-full.txt`](https://pricemend.com/llms-full.txt)
 - **Covered Retailers:** https://pricemend.com/retailers
 
-> No API key is needed to try the 50 open example stores (`GET /v1/examples`, `GET /v1/deadline`, `GET /v1/eligibility`, `GET /v1/retailers/{id}?format=ucp`). Create a free 14-day trial key (200 calls, email only) at https://pricemend.com/dashboard.
+> Self-serve from day one: no API key is needed for the 50 open example stores (`GET /v1/examples`, `GET /v1/deadline`, `GET /v1/eligibility`, `GET /v1/retailers/{id}?format=ucp`). Create a free 14-day trial key (200 calls, email only, no card) at https://pricemend.com/dashboard.
 
 ## Try it now (no key, no signup)
 
@@ -27,9 +29,17 @@ curl "https://pricemend.com/v1/retailers/best_buy"
 
 Both return real JSON on the first call: the last day to return or claim a price adjustment, the retailer's own wording, the source URL and the date it was read.
 
+## Core Workflows
+
+- **Card Issuers, BNPL & Dispute Ops:** `POST /v1/transactions/resolve` (statement descriptors + MCC defaults + on-demand fallback), `POST /v1/disputes/assess`, `POST /v1/disputes/evidence-bundle` and `.pdf` (Visa CE 3.0, Mastercard FPT, Amex, Discover), `POST /v1/disputes/pre-dispute-response` (Verifi OI/RDR, Ethoca, Stripe, Adyen).
+- **AI Shopping Agents & Agentic Commerce:** `POST /v1/checkout/guardrail` (pre-buy SKU/cart `safe_to_buy` vs `high_return_risk`), `POST /v1/ucp/actions` (standardized UCP/ACP post-purchase actions), `GET /v1/retailers/{id}?format=ucp`, and 24 MCP tools.
+- **Cashback, Deal & Receipt Apps:** `POST /v1/receipts/parse` & `/v1/receipts/batch-parse` (deterministic raw Gmail/Outlook HTML parsing), `POST /v1/claims/prepare`, `POST /v1/claims` & `/{id}/file` (email filing or portal handoff).
+- **Extended Warranty & Insurtechs:** `POST /v1/underwriting/quote` & `/batch-quote` (sub-100ms merchant + EU/UK statutory overlap), `POST /v1/underwriting/route-claim` (automatic merchant deflection).
+- **Cross-Border E-Commerce & Logistics:** `GET /widget/disclosure.js` (`<script src="https://pricemend.com/widget/disclosure.js" data-country="FR">`), `GET/POST /v1/disclosures/checkout` (prevents 12-month EU/UK extensions), `POST /v1/cross-border/landed-return-cost`.
+
 ## Publisher
 
-Built and maintained by [Omar ElMenoufy](https://www.linkedin.com/in/omar-elmenoufy-09335614a/), previously Product Operations for iPhone and AirTag at Apple and a Solutions Engineer at Okta. The MCP server is listed in the official MCP registry as `io.github.omarelmenoufy/pricemend`. Questions and missing retailers: api@pricemend.com.
+Built and maintained by [Omar ElMenoufy](https://www.linkedin.com/in/omar-elmenoufy-09335614a/), previously Product Operations for iPhone and AirTag at Apple and a Solutions Engineer at Okta. The MCP server is listed in the official MCP registry as `io.github.omarelmenoufy/pricemend` and on Glama. Questions and missing retailers: api@pricemend.com.
 
 ## SDK Packages (`packages/python` & `packages/js`)
 
@@ -51,7 +61,11 @@ Built and maintained by [Omar ElMenoufy](https://www.linkedin.com/in/omar-elmeno
 }
 ```
 
-Exposes 9 read-only tools: `find_store`, `store_policy`, `return_deadline`, `eligibility`, `price_adjustment_rules`, `statutory_rights`, `check_price`, `price_history`, and `coverage`.
+Exposes 24 read-only tools:
+- **Lookups & Price Tracking:** `find_store`, `store_policy`, `return_deadline`, `eligibility`, `price_adjustment_rules`, `statutory_rights`, `check_price`, `price_history`, `coverage`
+- **Checkout Guardrails & UCP/ACP:** `checkout_guardrail`, `ucp_actions`, `merchant_score`, `compare_offers`
+- **Receipts & Recovery:** `parse_receipt`, `prepare_claim`, `start_return`, `draft_statutory_notice`
+- **Disputes, Underwriting & Cross-Border:** `match_transactions`, `assess_dispute`, `evidence_bundle`, `underwriting_quote`, `route_claim`, `checkout_disclosure`, `landed_return_cost`
 
 ### 2. Python (`python/pricemend_client.py`)
 
