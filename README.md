@@ -1,40 +1,43 @@
-# Pricemend: Post-Purchase & Return Policy Infrastructure (API, 24-Tool MCP Server & UCP/ACP)
+# Pricemend: Product Recall API, Return Policies & Chargeback Decisions (REST + MCP)
 
-Lightweight Python, TypeScript, MCP, and UCP (`dev.ucp.shopping.policy.return`) examples for [Pricemend](https://pricemend.com/), post-purchase & return-policy infrastructure covering 747 retailers across 20 countries for banks/BNPL dispute ops, AI shopping agents, cashback & receipt apps, warranty insurtechs, and cross-border commerce.
+Python, TypeScript, MCP and UCP examples for [Pricemend](https://pricemend.com/). One API key checks a product for **CPSC, FDA and NHTSA recalls** by UPC, model number, listing title or receipt line, and answers whether the store will still take it back, using verified return policies for hundreds of retailers, chargeback rules and consumer law in 20 countries.
 
-- **API Documentation:** https://pricemend.com/docs
-- **Card Disputes & CE 3.0 Bundles API:** https://pricemend.com/card-dispute-return-policy-api
-- **Price Adjustment Claims & Receipt HTML API:** https://pricemend.com/price-adjustment-claims-api
-- **Agentic Commerce, Checkout Guardrails & UCP/ACP:** https://pricemend.com/agentic-commerce
-- **AI Agent Return Policies Guide:** https://pricemend.com/ai-agent-return-policies
-- **Return Policies API:** https://pricemend.com/return-policy-api
-- **Shopping API Guide:** https://pricemend.com/shopping-api
-- **E-Commerce & Marketplace APIs:** https://pricemend.com/ecommerce-api
-- **Which Retailers Have APIs?:** https://pricemend.com/retailer-apis
-- **Retail API Guide:** https://pricemend.com/retail-api
-- **Developer Use Cases:** https://pricemend.com/use-cases
-- **Remote MCP Server:** `https://pricemend.com/mcp` (24 read-only tools)
-- **OpenAPI 3.1 Spec:** https://pricemend.com/openapi.json
-- **LLM Summary (`llms.txt`):** https://pricemend.com/llms.txt · [`llms-full.txt`](https://pricemend.com/llms-full.txt)
-- **Covered Retailers:** https://pricemend.com/retailers
+**Who it is for:** resellers, liquidators and marketplaces · card issuers, BNPL and dispute ops · AI shopping and support agents (MCP, UCP/ACP) · cashback and receipt apps · warranty insurtechs · cross-border commerce.
 
-> Self-serve from day one: no API key is needed for the 50 open example stores (`GET /v1/examples`, `GET /v1/deadline`, `GET /v1/eligibility`, `GET /v1/retailers/{id}?format=ucp`). Create a free 14-day trial key (200 calls, email only, no card) at https://pricemend.com/dashboard.
+- **Product recall API:** https://pricemend.com/product-recall-api · free search: https://pricemend.com/recalls
+- **Recall checks for resellers:** https://pricemend.com/recall-check-for-resellers
+- **CPSC / FDA / NHTSA recall APIs:** https://pricemend.com/cpsc-recall-api · https://pricemend.com/fda-recall-api · https://pricemend.com/nhtsa-recall-api
+- **Recall APIs compared (2026):** https://pricemend.com/recall-api-comparison
+- **Chargeback decision API (Visa CE 3.0):** https://pricemend.com/chargeback-decision-api
+- **Warranty claims API:** https://pricemend.com/warranty-claims-api
+- **EU withdrawal notice API:** https://pricemend.com/eu-withdrawal-notice-api
+- **AI agent return policies & agentic commerce:** https://pricemend.com/ai-agent-return-policies · https://pricemend.com/agentic-commerce
+- **Return policy API & dataset:** https://pricemend.com/return-policy-api · https://pricemend.com/return-policy-dataset
+- **API docs:** https://pricemend.com/docs · **OpenAPI 3.1:** https://pricemend.com/openapi.json · **llms.txt:** https://pricemend.com/llms.txt
+- **Remote MCP server:** `https://pricemend.com/mcp` (read-only tools including `check_recall`, `store_policy`, `return_deadline`, `decide_dispute`, `checkout_guardrail`)
+- **Pricing:** free 7-day trial (200 calls, email only, no card), then from $29/month for 60,000 calls, 20% off the first 3 months: https://pricemend.com/pricing
 
 ## Try it now (no key, no signup)
 
 ```bash
+# Is this product recalled?
+curl -X POST https://pricemend.com/v1/recalls/check \
+  -H 'Content-Type: application/json' \
+  -d '{"title":"Graco Extend2Fit convertible car seat"}'
+
+# When can it still go back to the store?
 curl "https://pricemend.com/v1/deadline?store=target&purchased=2026-12-01"
-curl "https://pricemend.com/v1/retailers/best_buy"
 ```
 
-Both return real JSON on the first call: the last day to return or claim a price adjustment, the retailer's own wording, the source URL and the date it was read.
+The recall check returns `recalled`, a graded `best_match` (exact, strong or possible), a resale verdict (`do_not_sell`, `verify`, `no_recall_found`) and the recall's remedy. A few calls a day work without a key; a free key at https://pricemend.com/dashboard opens every store and batches of 100.
 
 ## Core Workflows
 
+- **Resellers, Marketplaces & Liquidators:** `POST /v1/recalls/check` and `/v1/recalls/check/batch` (100 items: UPC, model, title or receipt line against CPSC, FDA food/drug/device and NHTSA recalls), `GET /v1/recalls/latest` (new recalls by source).
 - **Card Issuers, BNPL & Dispute Ops:** `POST /v1/transactions/resolve` (statement descriptors + MCC defaults + on-demand fallback), `POST /v1/disputes/assess`, `POST /v1/disputes/evidence-bundle` and `.pdf` (Visa CE 3.0, Mastercard FPT, Amex, Discover), `POST /v1/disputes/pre-dispute-response` (Verifi OI/RDR, Ethoca, Stripe, Adyen).
 - **AI Shopping Agents & Agentic Commerce:** `POST /v1/checkout/guardrail` (pre-buy SKU/cart `safe_to_buy` vs `high_return_risk`), `POST /v1/ucp/actions` (standardized UCP/ACP post-purchase actions), `GET /v1/retailers/{id}?format=ucp`, and 24 MCP tools.
 - **Cashback, Deal & Receipt Apps:** `POST /v1/receipts/parse` & `/v1/receipts/batch-parse` (deterministic raw Gmail/Outlook HTML parsing), `POST /v1/claims/prepare`, `POST /v1/claims` & `/{id}/file` (email filing or portal handoff).
-- **Extended Warranty & Insurtechs:** `POST /v1/underwriting/quote` & `/batch-quote` (sub-100ms merchant + EU/UK statutory overlap), `POST /v1/underwriting/route-claim` (automatic merchant deflection).
+- **Extended Warranty & Insurtechs:** `POST /v1/underwriting/quote` & `/batch-quote` (merchant + statutory defect overlap in 20 countries), `POST /v1/underwriting/route-claim` (automatic merchant deflection).
 - **Cross-Border E-Commerce & Logistics:** `GET /widget/disclosure.js` (`<script src="https://pricemend.com/widget/disclosure.js" data-country="FR">`), `GET/POST /v1/disclosures/checkout` (prevents 12-month EU/UK extensions), `POST /v1/cross-border/landed-return-cost`.
 
 ## Publisher
