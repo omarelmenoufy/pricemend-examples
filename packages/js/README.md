@@ -1,13 +1,13 @@
 # pricemend (JavaScript / TypeScript SDK)
 
-Official zero-dependency JS/TS client for the [Pricemend API](https://pricemend.com/return-policy-api): return windows, eligibility, price-adjustment rules, pre-checkout AI guardrails, Visa CE 3.0 dispute bundles, warranty underwriting, UCP/ACP payloads (`dev.ucp.shopping.policy.return`), and localized EU/UK checkout disclosures across 747 retailers and 20 countries.
+Official zero-dependency JS/TS client for the [Pricemend API](https://pricemend.com/return-policy-api): return windows, eligibility, price-adjustment rules, pre-checkout AI guardrails, Visa CE 3.0 dispute bundles, warranty underwriting, UCP/ACP payloads (`dev.ucp.shopping.policy.return`), and localized EU/UK checkout disclosures across 758 retailers (722 quoted) and 20 countries.
 
 - **API Documentation:** https://pricemend.com/docs
 - **Card Disputes & CE 3.0 API:** https://pricemend.com/card-dispute-return-policy-api
 - **Claims & Receipts API:** https://pricemend.com/price-adjustment-claims-api
 - **Agentic Commerce (UCP/ACP):** https://pricemend.com/agentic-commerce
 - **AI Agent Return Policies:** https://pricemend.com/ai-agent-return-policies
-- **Remote MCP Server (24 tools):** https://pricemend.com/mcp
+- **Remote MCP Server (30 tools):** https://pricemend.com/mcp
 - **Free Trial Key (200 calls, no card):** https://pricemend.com/dashboard
 
 ## Install
