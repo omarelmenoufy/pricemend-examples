@@ -1,44 +1,51 @@
-# Pricemend: Product Recall API, Return Policies & Chargeback Decisions (REST + MCP)
+# Pricemend: Import Duty & HTS, Product Recall, Return Policy & Chargeback API (REST + MCP)
 
-Python, TypeScript, MCP and UCP examples for [Pricemend](https://pricemend.com/). One API key checks a product for **CPSC, FDA and NHTSA recalls** by UPC, model number, listing title or receipt line, and answers whether the store will still take it back, using verified return policies for hundreds of retailers, chargeback rules and consumer law in 20 countries.
+Python, TypeScript, MCP and UCP examples for [Pricemend](https://pricemend.com/). One API key calculates **official-schedule import duties for the US, the UK, and all 27 EU countries** (with Section 301/232, MPF/HMF, trade preferences, and import VAT), checks products for **CPSC, FDA, and NHTSA recalls** by UPC, model number, listing title, or receipt line, and answers return eligibility and chargeback decisions across **758 retailers on file (722 primary-source quoted) in 20 countries**.
 
-**Who it is for:** resellers, liquidators and marketplaces · card issuers, BNPL and dispute ops · AI shopping and support agents (MCP, UCP/ACP) · cashback and receipt apps · warranty insurtechs · cross-border commerce.
+**Who it is for:** importers and customs/logistics platforms · resellers, liquidators and marketplaces · card issuers, BNPL and dispute ops · AI shopping and support agents (MCP, UCP/ACP) · cashback and receipt apps · warranty insurtechs · cross-border commerce.
 
+- **Tariffs, import duty & HTS API:** https://pricemend.com/hts-code-api · lookup: https://pricemend.com/hts-code-lookup · calculator: https://pricemend.com/tariff-calculator (plus `/uk-import-duty-calculator`, `/eu-import-duty-calculator`)
 - **Product recall API:** https://pricemend.com/product-recall-api · free search: https://pricemend.com/recalls
 - **Recall checks for resellers:** https://pricemend.com/recall-check-for-resellers
 - **CPSC / FDA / NHTSA recall APIs:** https://pricemend.com/cpsc-recall-api · https://pricemend.com/fda-recall-api · https://pricemend.com/nhtsa-recall-api
 - **Recall APIs compared (2026):** https://pricemend.com/recall-api-comparison
-- **Chargeback decision API (Visa CE 3.0):** https://pricemend.com/chargeback-decision-api
+- **Chargeback decision API (Visa CE 3.0):** https://pricemend.com/chargeback-decision-api · https://pricemend.com/card-dispute-return-policy-api
 - **Warranty claims API:** https://pricemend.com/warranty-claims-api
 - **EU withdrawal notice API:** https://pricemend.com/eu-withdrawal-notice-api
 - **AI agent return policies & agentic commerce:** https://pricemend.com/ai-agent-return-policies · https://pricemend.com/agentic-commerce
 - **Return policy API & dataset:** https://pricemend.com/return-policy-api · https://pricemend.com/return-policy-dataset
 - **API docs:** https://pricemend.com/docs · **OpenAPI 3.1:** https://pricemend.com/openapi.json · **llms.txt:** https://pricemend.com/llms.txt
-- **Remote MCP server:** `https://pricemend.com/mcp` (read-only tools including `check_recall`, `store_policy`, `return_deadline`, `decide_dispute`, `checkout_guardrail`)
-- **Pricing:** free 7-day trial (200 calls, email only, no card), then from $29/month for 60,000 calls, 20% off the first 3 months: https://pricemend.com/pricing
+- **Remote MCP server:** `https://pricemend.com/mcp` (30 read-only tools including `import_duty`, `import_check`, `lookup_hts_code`, `search_hts_codes`, `check_recall`, `decide_dispute`, `checkout_guardrail`, `store_policy`, `return_deadline`)
+- **Pricing:** free 14-day trial (200 calls, 10 receipt scans, no card), then Starter $15/month (10,000 calls, 2,000/day) through Claims $252/month (1,000,000 calls + email claim filing); 20% off the first 3 months on monthly plans, or 2 months free yearly: https://pricemend.com/pricing
 
 ## Try it now (no key, no signup)
 
 ```bash
+# US, UK, or 27 EU import duty (works without a key)
+curl -X POST https://pricemend.com/v1/tariff/duty \
+  -H "Content-Type: application/json" \
+  -d '{"hts_code":"6109.10.00.04","origin":"CN","value":1000}'
+
 # Is this product recalled?
 curl -X POST https://pricemend.com/v1/recalls/check \
-  -H 'Content-Type: application/json' \
+  -H "Content-Type: application/json" \
   -d '{"title":"Graco Extend2Fit convertible car seat"}'
 
 # When can it still go back to the store?
 curl "https://pricemend.com/v1/deadline?store=target&purchased=2026-12-01"
 ```
 
-The recall check returns `recalled`, a graded `best_match` (exact, strong or possible), a resale verdict (`do_not_sell`, `verify`, `no_recall_found`) and the recall's remedy. A few calls a day work without a key; a free key at https://pricemend.com/dashboard opens every store and batches of 100.
+`POST /v1/tariff/duty` returns official schedule rates, Section 301/232 tariffs, MPF/HMF, trade preferences, and UK/EU import VAT. `POST /v1/recalls/check` returns `recalled`, graded `best_match` (`exact`, `strong`, or `possible`), resale verdict (`do_not_sell`, `verify`, `no_recall_found`), and remedy. A few calls a day work without a key; a free 14-day trial key at https://pricemend.com/dashboard opens all 758 stores and batches of 100.
 
 ## Core Workflows
 
-- **Resellers, Marketplaces & Liquidators:** `POST /v1/recalls/check` and `/v1/recalls/check/batch` (100 items: UPC, model, title or receipt line against CPSC, FDA food/drug/device and NHTSA recalls), `GET /v1/recalls/latest` (new recalls by source).
-- **Card Issuers, BNPL & Dispute Ops:** `POST /v1/transactions/resolve` (statement descriptors + MCC defaults + on-demand fallback), `POST /v1/disputes/assess`, `POST /v1/disputes/evidence-bundle` and `.pdf` (Visa CE 3.0, Mastercard FPT, Amex, Discover), `POST /v1/disputes/pre-dispute-response` (Verifi OI/RDR, Ethoca, Stripe, Adyen).
-- **AI Shopping Agents & Agentic Commerce:** `POST /v1/checkout/guardrail` (pre-buy SKU/cart `safe_to_buy` vs `high_return_risk`), `POST /v1/ucp/actions` (standardized UCP/ACP post-purchase actions), `GET /v1/retailers/{id}?format=ucp`, and 24 MCP tools.
+- **Importers, Customs & Cross-Border Checkout:** `POST /v1/tariff/duty` (US Section 301/232, MPF/HMF; UK and all 27 EU countries with preferences and import VAT), `POST /v1/import/check` (duty + recall check), `POST /v1/tariff/invoice` (up to 100 lines), `GET /v1/hts/{code}`, `GET /v1/hts/search`, `POST /v1/tariff/compare`.
+- **Resellers, Marketplaces & Liquidators:** `POST /v1/recalls/check` and `/v1/recalls/check/batch` (100 items: UPC, model, title or receipt line against CPSC, FDA food/drug/device and NHTSA recalls), `GET /v1/recalls/latest`.
+- **Card Issuers, BNPL & Dispute Ops:** `POST /v1/disputes/assess-and-build`, `POST /v1/transactions/resolve` (statement descriptors + MCC defaults + on-demand fallback), `POST /v1/disputes/assess`, `POST /v1/disputes/evidence-bundle` and `.pdf` (Visa CE 3.0, Mastercard FPT, Amex, Discover), `POST /v1/disputes/pre-dispute-response` (Verifi OI/RDR, Ethoca, Stripe, Adyen).
+- **AI Shopping Agents & Agentic Commerce:** `POST /v1/checkout/guardrail` (pre-buy SKU/cart `safe_to_buy` vs `high_return_risk`), `POST /v1/ucp/actions` (standardized UCP/ACP post-purchase actions), `GET /v1/retailers/{id}?format=ucp`, and 30 MCP tools.
 - **Cashback, Deal & Receipt Apps:** `POST /v1/receipts/parse` & `/v1/receipts/batch-parse` (deterministic raw Gmail/Outlook HTML parsing), `POST /v1/claims/prepare`, `POST /v1/claims` & `/{id}/file` (email filing or portal handoff).
 - **Extended Warranty & Insurtechs:** `POST /v1/underwriting/quote` & `/batch-quote` (merchant + statutory defect overlap in 20 countries), `POST /v1/underwriting/route-claim` (automatic merchant deflection).
-- **Cross-Border E-Commerce & Logistics:** `GET /widget/disclosure.js` (`<script src="https://pricemend.com/widget/disclosure.js" data-country="FR">`), `GET/POST /v1/disclosures/checkout` (prevents 12-month EU/UK extensions), `POST /v1/cross-border/landed-return-cost`.
+- **Cross-Border Disclosures & Landed Return Cost:** `GET /widget/disclosure.js` (`<script src="https://pricemend.com/widget/disclosure.js" data-country="FR">`), `GET/POST /v1/disclosures/checkout` (prevents 12-month EU/UK extensions), `POST /v1/cross-border/landed-return-cost`.
 
 ## Publisher
 
@@ -64,11 +71,12 @@ Built and maintained by [Omar ElMenoufy](https://www.linkedin.com/in/omar-elmeno
 }
 ```
 
-Exposes 24 read-only tools:
+Exposes 30 read-only tools:
+- **Tariffs, HTS & Recalls:** `lookup_hts_code`, `search_hts_codes`, `import_duty`, `import_check`, `check_recall`
 - **Lookups & Price Tracking:** `find_store`, `store_policy`, `return_deadline`, `eligibility`, `price_adjustment_rules`, `statutory_rights`, `check_price`, `price_history`, `coverage`
 - **Checkout Guardrails & UCP/ACP:** `checkout_guardrail`, `ucp_actions`, `merchant_score`, `compare_offers`
 - **Receipts & Recovery:** `parse_receipt`, `prepare_claim`, `start_return`, `draft_statutory_notice`
-- **Disputes, Underwriting & Cross-Border:** `match_transactions`, `assess_dispute`, `evidence_bundle`, `underwriting_quote`, `route_claim`, `checkout_disclosure`, `landed_return_cost`
+- **Disputes, Underwriting & Cross-Border:** `decide_dispute`, `match_transactions`, `assess_dispute`, `evidence_bundle`, `underwriting_quote`, `route_claim`, `checkout_disclosure`, `landed_return_cost`
 
 ### 2. Python (`python/pricemend_client.py`)
 
