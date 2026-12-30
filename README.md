@@ -33,6 +33,7 @@ curl -X POST https://pricemend.com/v1/recalls/check \
 
 # When can it still go back to the store?
 curl "https://pricemend.com/v1/deadline?store=target&purchased=2026-12-01"
+# deadline is null at shops with no single date; deadline_status and category_deadlines say what to show
 ```
 
 `POST /v1/tariff/duty` returns official schedule rates, Section 301/232 tariffs, MPF/HMF, trade preferences, and UK/EU import VAT. `POST /v1/recalls/check` returns `recalled`, graded `best_match` (`exact`, `strong`, or `possible`), resale verdict (`do_not_sell`, `verify`, `no_recall_found`), and remedy. A few calls a day work without a key; a free 14-day trial key at https://pricemend.com/dashboard opens all 758 stores and batches of 100.

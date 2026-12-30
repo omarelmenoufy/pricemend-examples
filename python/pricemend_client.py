@@ -70,7 +70,10 @@ if __name__ == "__main__":
     print(json.dumps({
         "store": res["store"],
         "eligible": res["eligible"],
+        # deadline is null where the shop sets no single date; deadline_status says why.
         "deadline": res["deadline"],
+        "deadline_status": res.get("deadline_status"),
+        "category_deadlines": res.get("category_deadlines"),
         "remedy": res["remedy"],
         "fees": res["fees"],
         "confidence": res["source"]["confidence"],
