@@ -212,7 +212,7 @@
             }
           ]
         },
-        "description": "The one call that matters: the last day this shopper can act on this purchase.\n\nGive it a retailer id and a purchase date. It returns the deadline as a date, how many\ndays are left, whether the window has already expired, and whether the remedy is `adjust`\n(the shop refunds the difference on its own price drop) or `return` (it does not, so the\nmove is to return the item and buy it again at the lower price). `member=true` applies the\nlonger window some shops give account holders; `channel=in_store` applies the in-store\npolicy where it differs from the online one."
+        "description": "The one call that matters: the last day this shopper can return this purchase.\n\n`deadline` is only ever a day to return by, and null where there is no single date.\n`deadline_status` always says which: `dated`, `no_limit`, `varies_by_category` (see\n`category_deadlines`), `not_on_record` or `not_covered`. The last day to ask for a price drop\nis its own field, `price_adjustment_deadline`.\n\nGive it a retailer id and a purchase date. It returns the deadline as a date, how many\ndays are left, whether the window has already expired, and whether the remedy is `adjust`\n(the shop refunds the difference on its own price drop) or `return` (it does not, so the\nmove is to return the item and buy it again at the lower price). `member=true` applies the\nlonger window some shops give account holders; `channel=in_store` applies the in-store\npolicy where it differs from the online one."
       }
     },
     {
@@ -289,7 +289,7 @@
             }
           ]
         },
-        "description": "Check return and price-adjustment eligibility for a purchase by store, date, category,\nitem condition, member tier and channel."
+        "description": "Check return and price-adjustment eligibility for a purchase by store, date, category,\nitem condition, member tier and channel.\n\n`deadline` is the last day to return, and null where there is no single date;\n`deadline_status` says why, and `category_deadlines` dates each category. The last day\nto ask for a price drop is `price_adjustment_deadline`."
       }
     },
     {
@@ -469,7 +469,7 @@
             "price-check"
           ]
         },
-        "description": "Did the price drop after purchase, and is the shopper owed the difference?\n\nSend retailer_id, price_paid and purchase_date, and either current_price or product_url. The\nanswer gives a verdict (adjustment_available, adjustment_window_closed, return_and_rebuy,\nno_drop, price_unknown, no_route), the amount, the deadline to act, and the shop's own sentence\nwith its source.",
+        "description": "Did the price drop after purchase, and is the shopper owed the difference?\n\nSend retailer_id, price_paid and purchase_date, and either current_price or product_url. The\nanswer gives a verdict, the amount, the deadline to act, and the shop's own sentence with its\nsource. The verdicts:\n\n- `adjustment_available`: the shop refunds the difference and its window is still open.\n- `adjustment_window_unstated`: the shop refunds price drops but no window for it is on\n  record. The difference can be asked for now, and `claim_deadline` is null.\n- `adjustment_window_closed`: the time to ask has passed, but the item can still be returned\n  and bought again.\n- `return_and_rebuy`: no price adjustment is on record, but the item can still be returned and\n  bought again.\n- `no_drop`: the current price is not below the price paid.\n- `price_unknown`: the current price could not be read.\n- `no_route`: no adjustment or return window on record is still open.",
         "body": {
           "mode": "raw",
           "raw": "{}",

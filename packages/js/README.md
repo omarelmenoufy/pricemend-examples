@@ -29,7 +29,8 @@ const eligibility = await pm.eligibility({
   condition: "opened",
   member_tier: "Total",
 });
-console.log(eligibility.eligible, eligibility.deadline, eligibility.remedy, eligibility.fees);
+// deadline is null where the shop sets no single date; deadline_status says why
+console.log(eligibility.eligible, eligibility.deadline ?? eligibility.deadline_status, eligibility.remedy, eligibility.fees);
 
 // Universal Commerce Protocol (dev.ucp.shopping.policy.return)
 const ucp = await pm.retailerUcp("best_buy");

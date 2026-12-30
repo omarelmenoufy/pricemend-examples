@@ -25,7 +25,11 @@ TOOLS = [
         "type": "function",
         "function": {
             "name": "check_return_eligibility",
-            "description": "Check return deadline, eligibility, fees, price-adjustment rules, and statutory rights.",
+            "description": (
+                "Check return deadline, eligibility, fees, price-adjustment rules, and statutory rights. "
+                "deadline is null where the shop has no single date: read deadline_status and "
+                "category_deadlines, and never tell a shopper that null means expired."
+            ),
             "parameters": {
                 "type": "object",
                 "properties": {

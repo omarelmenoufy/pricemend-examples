@@ -24,7 +24,8 @@ from pricemend import Pricemend
 pm = Pricemend()  # Optional: Pricemend(api_key="pm_live_...")
 hit = pm.search("best buy")["matches"][0]
 res = pm.eligibility(hit["id"], "2026-12-01", condition="opened", member_tier="Total")
-print(res["eligible"], res["deadline"], res["remedy"], res["fees"])
+# deadline is None where the shop sets no single date; deadline_status says why
+print(res["eligible"], res["deadline"] or res["deadline_status"], res["remedy"], res["fees"])
 
 # Universal Commerce Protocol (dev.ucp.shopping.policy.return)
 ucp = pm.retailer_ucp("best_buy")
